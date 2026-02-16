@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercício de Pronomes - Mr. YGS</title>
+
+<style>
+/* Box-sizing para todos elementos */
+* {
+  box-sizing: border-box;
+}
+
+/* Corpo da página */
+body{
+  font-family: Arial, sans-serif;
+  background: #ffe6f0; /* rosa leve */
+  margin:0;
+  padding:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+}
+
+/* Container central */
+.container{
+  background:white;
+  width:90%;
+  max-width:900px;
+  margin:20px auto;
+  padding:25px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Título e textos */
+h1{
+  color:#d63384;
+  text-align:center;
+  font-size:24px;
+}
+p{
+  font-size:16px;
+  text-align:center;
+}
+
+/* Perguntas */
+.question{
+  margin:25px 0;
+  font-size:16px;
+  text-align:left;
+}
+
+/* Dropdowns */
+select{
+  padding:6px;
+  font-size:15px;
+  width:150px;
+  max-width:100%;
+}
+
+/* Feedback */
+.feedback{
+  margin-left:10px;
+  font-weight:bold;
+}
+.correct{color:green;}
+.incorrect{color:red;}
+
+/* Resultado final */
+#result{
+  margin-top:25px;
+  font-weight:bold;
+  font-size:18px;
+  text-align:center;
+}
+
+/* Animação de corações */
+.hearts{
+  font-size:30px;
+  animation:float 1s infinite alternate;
+}
+@keyframes float{
+  from{transform:translateY(0);}
+  to{transform:translateY(-10px);}
+}
+
+/* Media queries para celular */
+@media (max-width:480px){
+  .container{
+    padding:15px;
+  }
+  h1{
+    font-size:20px;
+  }
+  p{
+    font-size:14px;
+  }
+  .question{
+    font-size:14px;
+  }
+  select{
+    font-size:14px;
+    width:100%;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Olá turma! Mr. YGS aqui 😄</h1>
+
+<p>
+Hoje vamos praticar <b>todos os pronomes que já estudamos</b>!<br>
+Cada frase contém uma lacuna com opções de pronomes entre parênteses.<br>
+Escolha a opção correta no dropdown no final da frase.<br>
+Atenção: <b>apenas uma tentativa</b> é permitida e o feedback será <b>imediato</b>.<br>
+No final você verá a sua pontuação e nota. Quem acertar tudo poderá ver um bônus especial 💖
+</p>
+
+<form id="quizForm"></form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+const questions = [
+["Anna is intelligent. (She/her) likes apples.","She","Her","She"],
+["My father is a doctor. (He/Him) works at the hospital.","He","Him","He"],
+["I like pizza. (I/me) eat it every day.","I","Me","I"],
+["Paul is my friend. I see (he/him) at school.","He","Him","Him"],
+["This is my teacher. I speak to (she/her) every day.","She","Her","Her"],
+["The dog is hungry. Give (it/its) some food.","It","Its","It"],
+["This is my mother. (Her/She) car is blue.","Her","She","Her"],
+["We have a small house. (Our/Ours) house is white.","Our","Ours","Our"],
+["They have two cats. (Their/Them) cats are black.","Their","Them","Their"],
+["This book is not mine. It is (hers/her)","Hers","Her","Hers"],
+["These pencils are (ours/our)","Ours","Our","Ours"],
+["That bicycle is (him/his)","Him","His","His"],
+["I do my homework by (myself/me)","Myself","Me","Myself"],
+["She looks at (herself/her) in the mirror","Herself","Her","Herself"],
+["We enjoy (ourselves/us) at the party","Ourselves","Us","Ourselves"]
+];
+
+const form=document.getElementById("quizForm");
+
+// Cria as perguntas e dropdowns
+questions.forEach((q,i)=>{
+  let div=document.createElement("div");
+  div.className="question";
+  div.innerHTML=(i+1)+". "+q[0]+" <select id='q"+i+"'><option value=''>--Escolha--</option><option>"+q[1]+"</option><option>"+q[2]+"</option></select> <span id='feedback"+i+"' class='feedback'></span>";
+  form.appendChild(div);
+});
+
+// Feedback imediato e cálculo de pontuação
+questions.forEach((q,i)=>{
+  let select=document.getElementById("q"+i);
+  select.addEventListener("change", ()=>{
+    let f=document.getElementById("feedback"+i);
+
+    if(select.value===questions[i][3]){
+      f.innerHTML="✔️ Correto";
+      f.className="feedback correct";
+    }else{
+      f.innerHTML="❌ Errado";
+      f.className="feedback incorrect";
+    }
+
+    select.disabled=true; // bloqueia apenas este dropdown
+
+    // Atualiza pontuação
+    let score=0;
+    questions.forEach((qq,j)=>{
+      let s=document.getElementById("q"+j);
+      if(s.value===qq[3]) score++;
+    });
+    let percent=Math.round((score/questions.length)*100);
+    let note="";
+    if(percent===100){
+      note="Perfeito! Mestre dos pronomes! 💖<div class='hearts'>💖💗💘💞💕</div>";
+    }else if(percent>=75){note="Muito bom! 🌸";}
+    else if(percent>=50){note="Bom esforço! Continue praticando.";}
+    else{note="Precisa praticar mais. 💪";}
+    document.getElementById("result").innerHTML="Pontuação: "+percent+"%<br>"+note;
+  });
+});
+</script>
+
+</body>
+</html>
